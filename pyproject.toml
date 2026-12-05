@@ -1,0 +1,20 @@
+[project]
+name = "sta-final-presentation"
+version = "0.1.0"
+requires-python = "==3.11.9"
+dependencies = [
+    "pandas",
+    "jupyterlab",
+    "nbclient",
+    "polars>=2.2.0",
+    "pyarrow>=26.0.1",
+    "matplotlib>=3.11.2",
+    "scipy>=1.17.1",
+]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

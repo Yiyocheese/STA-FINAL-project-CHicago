@@ -1,0 +1,4 @@
+event_type,events,missing_event_time,missing_event_type,missing_product_id,missing_category_id,missing_category_code,missing_brand,missing_price,missing_user_id,missing_user_session
+cart,77040,0,0,0,0,28,10184,0,0,2
+purchase,26543,0,0,0,0,4,3469,0,0,0
+view,1704154,0,0,0,0,389,378192,0,0,0

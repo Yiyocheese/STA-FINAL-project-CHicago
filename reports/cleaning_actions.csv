@@ -1,0 +1,4 @@
+action,rows_removed,rows_modified
+exclude_unrecoverable_critical_fields,0,0
+retain_exact_duplicate_logs,0,0
+retain_missing_optional_fields,0,0

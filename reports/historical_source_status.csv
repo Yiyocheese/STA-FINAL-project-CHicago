@@ -1,0 +1,4 @@
+file,status,error
+2019-Oct.csv.gz,excluded,zlib inflate failed: incorrect data check
+2019-Nov.csv.gz,verified,
+2019-Dec.csv.gz,verified,

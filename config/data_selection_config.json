@@ -1,0 +1,12 @@
+{
+  "raw_directory": "raw data",
+  "files": ["2020-Jan.csv.gz", "2020-Feb.csv.gz"],
+  "csv_block_bytes": 33554432,
+  "threads": 2,
+  "history_start": "2020-01-01",
+  "history_end_exclusive": "2020-01-15",
+  "included_prefixes": ["electronics.", "computers.", "computer."],
+  "sampling_fraction": 0.10,
+  "minimum_per_subcategory": 1,
+  "random_seed": 42
+}

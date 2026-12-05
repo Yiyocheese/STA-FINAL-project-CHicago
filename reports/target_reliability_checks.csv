@@ -1,0 +1,11 @@
+check,value
+missing_cart_anchor,0
+ambiguous_anchor,0
+anchor_outside_split,0
+incomplete_followup,0
+training_crosses_test_start,0
+incorrect_24h_label,0
+incorrect_72h_label,0
+purchase_reused,0
+paired_episodes_checked,36448
+episodes_purchased_after_24h_by_72h,247

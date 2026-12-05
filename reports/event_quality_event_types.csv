@@ -1,0 +1,13 @@
+event_type,len,stage
+view,103723454,raw
+purchase,2035295,raw
+cart,5526857,raw
+view,15398525,electronics
+cart,584573,electronics
+purchase,204529,electronics
+view,1704154,sampled
+cart,77040,sampled
+purchase,26543,sampled
+view,1704154,cleaned
+cart,77040,cleaned
+purchase,26543,cleaned

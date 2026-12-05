@@ -1,0 +1,4 @@
+feature,baseline_included,reason
+price,false,Use log_price as the default price term and keep relative_category_price for category context.
+session_duration_so_far_seconds,false,Nearly collinear with first target-view-to-cart time where both are observed. Keep duration as an alternative.
+price_missing_at_cart,false,Include only with training variation. Preserve the flag in the full dataset for quality monitoring.

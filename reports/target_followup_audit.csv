@@ -1,0 +1,10 @@
+candidate_period,status_24h,status_72h,paired_split,episodes
+outside_split,ambiguous_timestamp,ambiguous_timestamp,,1
+outside_split,incomplete_followup,incomplete_followup,,406
+outside_split,labeled,labeled,,9364
+test,ambiguous_timestamp,ambiguous_timestamp,,8
+test,labeled,incomplete_followup,,397
+test,labeled,labeled,test,8511
+train,ambiguous_timestamp,ambiguous_timestamp,,51
+train,labeled,labeled,,2293
+train,labeled,labeled,train,27937

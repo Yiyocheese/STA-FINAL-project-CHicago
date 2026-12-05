@@ -1,0 +1,5 @@
+stage,events,approx_unique_user_id,approx_unique_product_id,approx_unique_user_session,approx_unique_category_id,first,last,invalid_time,outside_period,invalid_type,invalid_user_id,invalid_product_id,invalid_session_format,invalid_category_id,negative_prices,zero_prices,nonfinite_prices,missing_event_time,missing_event_type,missing_product_id,missing_category_id,missing_category_code,missing_brand,missing_price,missing_user_id,missing_user_session,exact_duplicate_excess
+raw,111285606,6932955,286181,28670502,1211,2020-01-01 00:00:00 UTC,2020-02-29 23:59:59 UTC,0,0,0,0,0,0,0,0,263618,0,0,0,0,0,9974570,15122111,0,0,33,841512
+electronics,16187627,2161332,35755,4548315,175,2020-01-01 00:00:04 UTC,2020-02-29 23:59:58 UTC,0,0,0,0,0,0,0,0,5274,0,0,0,0,0,16119,2887024,0,0,5,98868
+sampled,1807737,572630,3692,1016007,128,2020-01-01 00:00:14 UTC,2020-02-29 23:59:09 UTC,0,0,0,0,0,0,0,0,469,0,0,0,0,0,421,391845,0,0,2,13186
+cleaned,1807737,572630,3692,1016007,128,2020-01-01 00:00:14 UTC,2020-02-29 23:59:09 UTC,0,0,0,0,0,0,0,0,469,0,0,0,0,0,421,391845,0,0,2,13186

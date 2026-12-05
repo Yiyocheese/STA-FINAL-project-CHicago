@@ -1,0 +1,5 @@
+{
+  "files": ["2019-Oct.csv.gz", "2019-Nov.csv.gz", "2019-Dec.csv.gz"],
+  "start_date": "2019-10-01",
+  "end_exclusive": "2020-01-01"
+}

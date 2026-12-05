@@ -1,0 +1,140 @@
+category_code,level_1,level_2,included_by_rule,seen_in_history,reason
+accessories.bag,accessories,bag,false,true,Outside configured consumer-electronics and computer equipment prefixes
+accessories.umbrella,accessories,umbrella,false,true,Outside configured consumer-electronics and computer equipment prefixes
+accessories.wallet,accessories,wallet,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.belt,apparel,belt,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.costume,apparel,costume,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.dress,apparel,dress,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.glove,apparel,glove,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.jacket,apparel,jacket,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.jeans,apparel,jeans,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.jumper,apparel,jumper,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.pajamas,apparel,pajamas,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.scarf,apparel,scarf,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.shirt,apparel,shirt,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.shoes,apparel,shoes,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.shoes.ballet_shoes,apparel,shoes,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.shoes.espadrilles,apparel,shoes,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.shoes.keds,apparel,shoes,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.shoes.moccasins,apparel,shoes,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.shoes.sandals,apparel,shoes,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.shoes.slipons,apparel,shoes,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.shoes.step_ins,apparel,shoes,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.shorts,apparel,shorts,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.skirt,apparel,skirt,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.sock,apparel,sock,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.trousers,apparel,trousers,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.tshirt,apparel,tshirt,false,true,Outside configured consumer-electronics and computer equipment prefixes
+apparel.underwear,apparel,underwear,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.environment.air_conditioner,appliances,environment,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.environment.air_heater,appliances,environment,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.environment.climate,appliances,environment,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.environment.fan,appliances,environment,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.environment.vacuum,appliances,environment,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.environment.water_heater,appliances,environment,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.iron,appliances,iron,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.ironing_board,appliances,ironing_board,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.kitchen.blender,appliances,kitchen,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.kitchen.coffee_grinder,appliances,kitchen,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.kitchen.coffee_machine,appliances,kitchen,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.kitchen.dishwasher,appliances,kitchen,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.kitchen.fryer,appliances,kitchen,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.kitchen.grill,appliances,kitchen,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.kitchen.hob,appliances,kitchen,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.kitchen.hood,appliances,kitchen,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.kitchen.juicer,appliances,kitchen,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.kitchen.kettle,appliances,kitchen,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.kitchen.meat_grinder,appliances,kitchen,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.kitchen.microwave,appliances,kitchen,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.kitchen.mixer,appliances,kitchen,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.kitchen.oven,appliances,kitchen,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.kitchen.refrigerators,appliances,kitchen,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.kitchen.steam_cooker,appliances,kitchen,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.kitchen.toster,appliances,kitchen,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.kitchen.washer,appliances,kitchen,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.personal.hair_cutter,appliances,personal,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.personal.massager,appliances,personal,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.personal.scales,appliances,personal,false,true,Outside configured consumer-electronics and computer equipment prefixes
+appliances.sewing_machine,appliances,sewing_machine,false,true,Outside configured consumer-electronics and computer equipment prefixes
+auto.accessories.alarm,auto,accessories,false,true,Outside configured consumer-electronics and computer equipment prefixes
+auto.accessories.anti_freeze,auto,accessories,false,true,Outside configured consumer-electronics and computer equipment prefixes
+auto.accessories.compressor,auto,accessories,false,true,Outside configured consumer-electronics and computer equipment prefixes
+auto.accessories.light,auto,accessories,false,true,Outside configured consumer-electronics and computer equipment prefixes
+auto.accessories.parktronic,auto,accessories,false,true,Outside configured consumer-electronics and computer equipment prefixes
+auto.accessories.player,auto,accessories,false,true,Outside configured consumer-electronics and computer equipment prefixes
+auto.accessories.radar,auto,accessories,false,true,Outside configured consumer-electronics and computer equipment prefixes
+auto.accessories.videoregister,auto,accessories,false,true,Outside configured consumer-electronics and computer equipment prefixes
+auto.accessories.winch,auto,accessories,false,true,Outside configured consumer-electronics and computer equipment prefixes
+computers.components.cooler,computers,components,true,true,Consumer electronics or computer equipment under configured prefixes
+computers.components.cpu,computers,components,true,true,Consumer electronics or computer equipment under configured prefixes
+computers.components.hdd,computers,components,true,true,Consumer electronics or computer equipment under configured prefixes
+computers.components.memory,computers,components,true,true,Consumer electronics or computer equipment under configured prefixes
+computers.components.motherboard,computers,components,true,true,Consumer electronics or computer equipment under configured prefixes
+computers.components.power_supply,computers,components,true,true,Consumer electronics or computer equipment under configured prefixes
+computers.components.sound_card,computers,components,true,true,Consumer electronics or computer equipment under configured prefixes
+computers.components.videocards,computers,components,true,true,Consumer electronics or computer equipment under configured prefixes
+computers.desktop,computers,desktop,true,true,Consumer electronics or computer equipment under configured prefixes
+computers.ebooks,computers,ebooks,true,true,Consumer electronics or computer equipment under configured prefixes
+computers.notebook,computers,notebook,true,true,Consumer electronics or computer equipment under configured prefixes
+computers.peripherals.camera,computers,peripherals,true,true,Consumer electronics or computer equipment under configured prefixes
+computers.peripherals.keyboard,computers,peripherals,true,true,Consumer electronics or computer equipment under configured prefixes
+computers.peripherals.monitor,computers,peripherals,true,true,Consumer electronics or computer equipment under configured prefixes
+computers.peripherals.mouse,computers,peripherals,true,true,Consumer electronics or computer equipment under configured prefixes
+computers.peripherals.printer,computers,peripherals,true,true,Consumer electronics or computer equipment under configured prefixes
+construction.components.faucet,construction,components,false,true,Outside configured consumer-electronics and computer equipment prefixes
+construction.tools.axe,construction,tools,false,false,Outside configured consumer-electronics and computer equipment prefixes
+construction.tools.drill,construction,tools,false,true,Outside configured consumer-electronics and computer equipment prefixes
+construction.tools.generator,construction,tools,false,true,Outside configured consumer-electronics and computer equipment prefixes
+construction.tools.light,construction,tools,false,true,Outside configured consumer-electronics and computer equipment prefixes
+construction.tools.painting,construction,tools,false,true,Outside configured consumer-electronics and computer equipment prefixes
+construction.tools.pump,construction,tools,false,true,Outside configured consumer-electronics and computer equipment prefixes
+construction.tools.saw,construction,tools,false,true,Outside configured consumer-electronics and computer equipment prefixes
+construction.tools.screw,construction,tools,false,true,Outside configured consumer-electronics and computer equipment prefixes
+construction.tools.soldering,construction,tools,false,true,Outside configured consumer-electronics and computer equipment prefixes
+construction.tools.welding,construction,tools,false,true,Outside configured consumer-electronics and computer equipment prefixes
+country_yard.cultivator,country_yard,cultivator,false,true,Outside configured consumer-electronics and computer equipment prefixes
+country_yard.furniture.bench,country_yard,furniture,false,true,Outside configured consumer-electronics and computer equipment prefixes
+country_yard.furniture.hammok,country_yard,furniture,false,true,Outside configured consumer-electronics and computer equipment prefixes
+country_yard.lawn_mower,country_yard,lawn_mower,false,true,Outside configured consumer-electronics and computer equipment prefixes
+country_yard.watering,country_yard,watering,false,false,Outside configured consumer-electronics and computer equipment prefixes
+electronics.audio.acoustic,electronics,audio,true,true,Consumer electronics or computer equipment under configured prefixes
+electronics.audio.dictaphone,electronics,audio,true,false,Consumer electronics or computer equipment under configured prefixes
+electronics.audio.headphone,electronics,audio,true,true,Consumer electronics or computer equipment under configured prefixes
+electronics.audio.microphone,electronics,audio,true,true,Consumer electronics or computer equipment under configured prefixes
+electronics.audio.music_tools.piano,electronics,audio,true,true,Consumer electronics or computer equipment under configured prefixes
+electronics.audio.subwoofer,electronics,audio,true,true,Consumer electronics or computer equipment under configured prefixes
+electronics.camera.photo,electronics,camera,true,true,Consumer electronics or computer equipment under configured prefixes
+electronics.camera.video,electronics,camera,true,true,Consumer electronics or computer equipment under configured prefixes
+electronics.clocks,electronics,clocks,true,true,Consumer electronics or computer equipment under configured prefixes
+electronics.smartphone,electronics,smartphone,true,true,Consumer electronics or computer equipment under configured prefixes
+electronics.tablet,electronics,tablet,true,true,Consumer electronics or computer equipment under configured prefixes
+electronics.telephone,electronics,telephone,true,true,Consumer electronics or computer equipment under configured prefixes
+electronics.video.projector,electronics,video,true,true,Consumer electronics or computer equipment under configured prefixes
+electronics.video.tv,electronics,video,true,true,Consumer electronics or computer equipment under configured prefixes
+furniture.bathroom.bath,furniture,bathroom,false,true,Outside configured consumer-electronics and computer equipment prefixes
+furniture.bathroom.toilet,furniture,bathroom,false,true,Outside configured consumer-electronics and computer equipment prefixes
+furniture.bedroom.bed,furniture,bedroom,false,true,Outside configured consumer-electronics and computer equipment prefixes
+furniture.bedroom.blanket,furniture,bedroom,false,true,Outside configured consumer-electronics and computer equipment prefixes
+furniture.bedroom.pillow,furniture,bedroom,false,true,Outside configured consumer-electronics and computer equipment prefixes
+furniture.kitchen.chair,furniture,kitchen,false,true,Outside configured consumer-electronics and computer equipment prefixes
+furniture.kitchen.table,furniture,kitchen,false,true,Outside configured consumer-electronics and computer equipment prefixes
+furniture.living_room.cabinet,furniture,living_room,false,true,Outside configured consumer-electronics and computer equipment prefixes
+furniture.living_room.chair,furniture,living_room,false,true,Outside configured consumer-electronics and computer equipment prefixes
+furniture.living_room.shelving,furniture,living_room,false,true,Outside configured consumer-electronics and computer equipment prefixes
+furniture.living_room.sofa,furniture,living_room,false,true,Outside configured consumer-electronics and computer equipment prefixes
+furniture.universal.light,furniture,universal,false,true,Outside configured consumer-electronics and computer equipment prefixes
+kids.carriage,kids,carriage,false,true,Outside configured consumer-electronics and computer equipment prefixes
+kids.dolls,kids,dolls,false,true,Outside configured consumer-electronics and computer equipment prefixes
+kids.fmcg.diapers,kids,fmcg,false,true,Outside configured consumer-electronics and computer equipment prefixes
+kids.skates,kids,skates,false,true,Outside configured consumer-electronics and computer equipment prefixes
+kids.swing,kids,swing,false,true,Outside configured consumer-electronics and computer equipment prefixes
+kids.toys,kids,toys,false,true,Outside configured consumer-electronics and computer equipment prefixes
+medicine.tools.tonometer,medicine,tools,false,true,Outside configured consumer-electronics and computer equipment prefixes
+sport.bicycle,sport,bicycle,false,true,Outside configured consumer-electronics and computer equipment prefixes
+sport.diving,sport,diving,false,true,Outside configured consumer-electronics and computer equipment prefixes
+sport.ski,sport,ski,false,true,Outside configured consumer-electronics and computer equipment prefixes
+sport.snowboard,sport,snowboard,false,true,Outside configured consumer-electronics and computer equipment prefixes
+sport.tennis,sport,tennis,false,true,Outside configured consumer-electronics and computer equipment prefixes
+sport.trainer,sport,trainer,false,true,Outside configured consumer-electronics and computer equipment prefixes
+stationery.cartrige,stationery,cartrige,false,true,Outside configured consumer-electronics and computer equipment prefixes
+,,,false,,No direct classification. Events inherit scope through product_id.

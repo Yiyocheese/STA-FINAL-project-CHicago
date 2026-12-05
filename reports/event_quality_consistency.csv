@@ -1,0 +1,9 @@
+stage,attribute,conflicting_products
+raw,category_code,4539
+raw,brand,1534
+electronics,category_code,1211
+electronics,brand,183
+sampled,category_code,127
+sampled,brand,15
+cleaned,category_code,127
+cleaned,brand,15

@@ -1,0 +1,2 @@
+scope,events,approx_unique_product_id,approx_unique_category_id,approx_unique_user_id,approx_unique_user_session,first_event_time,last_event_time,price_count,price_min,price_max,price_mean,price_sd,negative_prices,nonfinite_prices,timestamp_format_or_period_issues,invalid_product_id,invalid_category_id,invalid_user_id,invalid_user_session
+combined,111285606,286181,1211,6932955,28670502,2020-01-01 00:00:00 UTC,2020-02-29 23:59:59 UTC,111285606,0.0,2574.07,289.4129702333653,359.2246501102085,0,0,0,0,0,0,0

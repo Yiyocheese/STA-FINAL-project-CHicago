@@ -1,0 +1,3 @@
+variant,event_rows,purchases,cart_purchase_timestamp_keys,users,sessions_excluding_missing,session_duration_median_seconds,session_duration_p99_seconds,sessions_over_24h,events_missing_session
+retained,1807737,26543,93711,610479,993695,0.0,6628.0,6134,2
+exact_dedup_sensitivity,1794551,24816,93711,610479,993695,0.0,6628.0,6134,2

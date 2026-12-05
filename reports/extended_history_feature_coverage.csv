@@ -1,0 +1,11 @@
+split,feature,rows,missing_before,missing_after,recovered,missing_pct_before,missing_pct_after
+train,sampled_electronics_customer_history_abandonment_rate,24652,19814,16063,3751,80.37481745902969,65.15901346746715
+train,platform_avg_purchase_price_30d,24652,13847,13680,167,56.16988479636541,55.492454973227325
+train,platform_recency_hours,24652,1262,127,1135,5.119260100600357,0.5151711828654876
+train,target_product_view_recency_hours,24652,6406,6405,1,25.985721239656012,25.9816647736492
+train,product_history_abandonment_rate,24652,918,262,656,3.723835794256044,1.062794093785494
+test,sampled_electronics_customer_history_abandonment_rate,10083,7968,7196,772,79.02409997024695,71.36764851730636
+test,platform_avg_purchase_price_30d,10083,5600,5600,0,55.53902608350689,55.53902608350689
+test,platform_recency_hours,10083,515,74,441,5.107606863036795,0.7339085589606268
+test,target_product_view_recency_hours,10083,1394,1394,0,13.825250421501536,13.825250421501536
+test,product_history_abandonment_rate,10083,177,80,97,1.7554299315679855,0.7934146583358127

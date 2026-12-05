@@ -1,0 +1,10 @@
+variable,parquet_type,description
+event_time,string,Original event timestamp in UTC
+event_type,string,Original interaction type
+product_id,string,Product identifier
+category_id,string,Product category identifier
+category_code,string,Dotted category code
+brand,string,Reported product brand
+price,double,Reported product price
+user_id,string,Customer identifier
+user_session,string,Session identifier
