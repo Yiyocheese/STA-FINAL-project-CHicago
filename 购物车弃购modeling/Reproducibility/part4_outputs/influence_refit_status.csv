@@ -1,0 +1,7 @@
+scenario,removed_rows,affected_users,mle_status,separation_diagnostic,ridge_status
+top_1_observations,1,1,ok,not needed,ok
+top_5_observations,5,5,Invalid or nonconverged logistic fit,quasi-complete separation detected,ok
+top_10_observations,10,10,Invalid or nonconverged logistic fit,quasi-complete separation detected,ok
+top_1_users,1,1,ok,not needed,ok
+top_5_users,5,5,Invalid or nonconverged logistic fit,quasi-complete separation detected,ok
+top_10_users,11,10,Invalid or nonconverged logistic fit,quasi-complete separation detected,ok

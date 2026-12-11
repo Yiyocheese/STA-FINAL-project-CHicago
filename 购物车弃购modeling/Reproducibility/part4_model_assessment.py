@@ -192,24 +192,102 @@ def training_diagnostics(train, design, fit, test, output):
               .reindex([0, 1], fill_value=0).to_dict(), "(0 = purchased, 1 = abandoned)")
 
 
-    # Keep the original design fixed to make coefficient comparisons meaningful.
-    retained = train.loc[~removed]
+    # Keep the original design and model specification fixed for sensitivity checks.
+    from scipy.optimize import linprog, minimize
+    from scipy.special import expit
+    from statsmodels.tools.sm_exceptions import PerfectSeparationWarning
+
+    x_full = matrix.to_numpy(dtype=float)
+    y_full = train.y.to_numpy(dtype=float)
+    x_test = design.matrix(test).to_numpy(dtype=float)
+    terms = list(matrix.columns)
+    order = np.argsort(-cooks, kind="stable")
+    status_rows, coef_rows, metric_rows = [], [], []
+
+    def separation_status(x, y):
+        if np.linalg.matrix_rank(x) < x.shape[1]:
+            return "rank deficient"
+        signed = x * (2 * y - 1)[:, None]
+        # Complete separation: a bounded direction with strictly positive minimum margin.
+        p = x.shape[1]
+        complete = linprog(np.r_[np.zeros(p), -1.0],
+                           A_ub=np.c_[-signed, np.ones(len(y))],
+                           b_ub=np.zeros(len(y)), bounds=[(-1, 1)] * p + [(0, None)],
+                           method="highs")
+        if not complete.success:
+            return "complete-separation LP inconclusive"
+        if complete.x[-1] > 1e-7:
+            return "complete separation detected"
+        quasi = linprog(-signed.mean(axis=0), A_ub=-signed,
+                        b_ub=np.zeros(len(y)), bounds=[(-1, 1)] * p,
+                        method="highs")
+        if not quasi.success:
+            return "quasi-separation LP inconclusive"
+        return ("quasi-complete separation detected" if -quasi.fun > 1e-7
+                else "no separation detected at LP tolerance")
+
+    def ridge(x, y, alpha):
+        # Mean negative log likelihood + L2 penalty; intercept is unpenalized.
+        penalty = np.ones(x.shape[1]); penalty[terms.index("Intercept")] = 0
+        def objective(beta):
+            z = x @ beta
+            loss = np.mean(np.logaddexp(0, z) - y * z)
+            grad = x.T @ (expit(z) - y) / len(y)
+            return loss + alpha * np.sum(penalty * beta ** 2) / 2, grad + alpha * penalty * beta
+        res = minimize(objective, np.zeros(x.shape[1]), jac=True, method="L-BFGS-B",
+                       options={"maxiter": 3000, "gtol": 1e-8, "ftol": 1e-12})
+        if not res.success or not np.isfinite(res.x).all():
+            raise ValueError(str(res.message))
+        return res.x
+
+    def record(label, method, baseline, refit):
+        for term, a, b in zip(terms, baseline, refit):
+            coef_rows.append({"scenario": label, "method": method, "term": term,
+                              "baseline_beta": a, "refit_beta": b, "beta_change": b-a})
+        for version, beta in [("baseline", baseline), ("refit", refit)]:
+            metric_rows.append({"scenario": label, "method": method, "version": version,
+                                **metrics(test.y, expit(x_test @ beta))})
+
+    alpha = 1e-4  # Prespecified diagnostic penalty, not tuned on the test set.
     try:
-        refit = model_fit(retained, design, robust=True)
-    except (ValueError, np.linalg.LinAlgError) as exc:
-        print(f"Influence refit unavailable: {exc}")
-        (output / "influence_refit_status.txt").write_text(str(exc), encoding="utf-8")
-        return
-    comparison = pd.DataFrame({"original_beta": fit.params, "refit_beta": refit.params})
-    comparison["beta_change"] = comparison.refit_beta - comparison.original_beta
-    comparison["original_OR"] = np.exp(comparison.original_beta)
-    comparison["refit_OR"] = np.exp(comparison.refit_beta)
-    comparison.to_csv(output / "influence_coefficients.csv")
-    # Test results are descriptive; do not select or replace the locked model here.
-    pd.DataFrame({
-        "original": metrics(test.y, fit.predict(design.matrix(test))),
-        "refit": metrics(test.y, refit.predict(design.matrix(test))),
-    }).to_csv(output / "influence_holdout_metrics.csv")
+        ridge_baseline = ridge(x_full, y_full, alpha)
+    except ValueError as exc:
+        ridge_baseline = None
+        print(f"Ridge baseline unavailable: {exc}")
+    for mode in ("observations", "users"):
+        for k in (1, 5, 10):
+            label = f"top_{k}_{mode}"
+            mask = np.ones(len(train), dtype=bool)
+            if mode == "observations":
+                mask[order[:k]] = False
+            else:
+                ids = train.iloc[order].user_id.drop_duplicates().iloc[:k]
+                mask = ~train.user_id.isin(ids).to_numpy()
+            retained = train.iloc[np.flatnonzero(mask)]
+            x, y = x_full[mask], y_full[mask]
+            rec = {"scenario": label, "removed_rows": int((~mask).sum()),
+                   "affected_users": int(train.iloc[np.flatnonzero(~mask)].user_id.nunique()),
+                   "mle_status": "ok", "separation_diagnostic": "not needed", "ridge_status": "not run"}
+            try:
+                refit = model_fit(retained, design, robust=False)
+                record(label, "MLE", fit.params.to_numpy(), refit.params.to_numpy())
+            except (ValueError, np.linalg.LinAlgError, PerfectSeparationWarning) as exc:
+                rec["mle_status"] = str(exc)
+                rec["separation_diagnostic"] = separation_status(x, y)
+            if ridge_baseline is not None:
+                try:
+                    beta = ridge(x, y, alpha)
+                    record(label, f"ridge_alpha_{alpha}", ridge_baseline, beta)
+                    rec["ridge_status"] = "ok"
+                except ValueError as exc:
+                    rec["ridge_status"] = str(exc)
+            status_rows.append(rec)
+    # No stale results from earlier runs: write new files, even if no MLE succeeded.
+    pd.DataFrame(status_rows).to_csv(output / "influence_refit_status.csv", index=False)
+    pd.DataFrame(coef_rows, columns=["scenario", "method", "term", "baseline_beta", "refit_beta", "beta_change"]).to_csv(output / "influence_coefficients.csv", index=False)
+    pd.DataFrame(metric_rows, columns=["scenario", "method", "version", "n", "auc", "log_loss", "brier", "actual_rate", "predicted_rate"]).to_csv(output / "influence_holdout_metrics.csv", index=False)
+    (output / "influence_refit_status.txt").unlink(missing_ok=True)
+    print(pd.DataFrame(status_rows).to_string(index=False))
 
 
 def main():
