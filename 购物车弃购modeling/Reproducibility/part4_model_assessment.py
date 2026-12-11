@@ -59,7 +59,7 @@ def sensitivity(scores, grid):
 
 def select_cutoff(validation):
     # Give recall and specificity equal weight. Break exact ties toward higher recall.
-    low, high = 30, 90
+    low, high = 35, 70
     while True:
         table = sensitivity(validation, range(low, high + 1, 5))
         selected = table.Youden_J.idxmax()
@@ -68,7 +68,12 @@ def select_cutoff(validation):
         elif selected == high / 100 and high < 100:
             high = min(100, high + 10)
         else:
-            return selected, table, range(low, high + 1, 5)
+            # Refine near the coarse maximum using validation predictions only.
+            center = round(selected * 100)
+            fine = range(max(0, center - 5), min(100, center + 5) + 1)
+            grid = sorted(set(range(low, high + 1, 5)) | set(fine) | {50})
+            table = sensitivity(validation, grid)
+            return table.Youden_J.idxmax(), table, grid
 
 
 def report_thresholds(validation_table, test_scores, grid, selected, output):
@@ -137,7 +142,7 @@ def test_assessment(test, saved):
     np.testing.assert_allclose(p, saved, atol=1e-10, rtol=0)
     for code in ("B", "H"):
         print("Holdout", code, metrics(scores.y, scores[f"p_abandon_{code}"]))
-    groups = pd.qcut(p, 10, labels=range(1, 11))
+    groups = pd.qcut(p, 10, duplicates="drop")
     calibration = scores.groupby(groups, observed=True).agg(
         n=("y", "size"), predicted=("p_abandon_H", "mean"), observed=("y", "mean"))
     print("Calibration by risk decile")
@@ -155,14 +160,14 @@ def validation_summary(results):
     print(folds.to_string(index=False))
 
 
-def training_diagnostics(train, design, fit):
+def training_diagnostics(train, design, fit, test, output):
     matrix = design.matrix(train)
     correlations = matrix.drop(columns="Intercept").corr()
     vifs = pd.Series(np.linalg.inv(correlations).diagonal(), index=correlations.columns)
     print("Variance inflation factors")
     print(vifs.sort_values(ascending=False).round(3))
 
-    p = np.asarray(fit.predict(matrix))
+    p = np.clip(np.asarray(fit.predict(matrix)), 1e-12, 1 - 1e-12)
     y = train.y.to_numpy()
     deviance = np.where(y == 1, 1, -1) * np.sqrt(-2 * np.where(y == 1, np.log(p), np.log1p(-p)))
     extreme = np.abs(deviance) > 2
@@ -175,7 +180,7 @@ def training_diagnostics(train, design, fit):
     q, _ = np.linalg.qr(weighted_x, mode="reduced")
     leverage = np.sum(q ** 2, axis=1)
     pearson_sq = (y - p) ** 2 / weights
-    cooks = pearson_sq * leverage / (matrix.shape[1] * (1 - leverage) ** 2)
+    cooks = pearson_sq * leverage / (matrix.shape[1] * np.maximum(1 - leverage, 1e-12) ** 2)
     print("Max leverage:", leverage.max(), "Max Cook's distance:", cooks.max())
     top_users = train.iloc[np.argsort(cooks)[-10:]].user_id.unique()
     removed = train.user_id.isin(top_users)
@@ -185,6 +190,26 @@ def training_diagnostics(train, design, fit):
     for label, subset in [("Original", missing), ("After removal", missing & ~removed)]:
         print(label, "missing-recency outcomes:", train.loc[subset, "y"].value_counts()
               .reindex([0, 1], fill_value=0).to_dict(), "(0 = purchased, 1 = abandoned)")
+
+
+    # Keep the original design fixed to make coefficient comparisons meaningful.
+    retained = train.loc[~removed]
+    try:
+        refit = model_fit(retained, design, robust=True)
+    except (ValueError, np.linalg.LinAlgError) as exc:
+        print(f"Influence refit unavailable: {exc}")
+        (output / "influence_refit_status.txt").write_text(str(exc), encoding="utf-8")
+        return
+    comparison = pd.DataFrame({"original_beta": fit.params, "refit_beta": refit.params})
+    comparison["beta_change"] = comparison.refit_beta - comparison.original_beta
+    comparison["original_OR"] = np.exp(comparison.original_beta)
+    comparison["refit_OR"] = np.exp(comparison.refit_beta)
+    comparison.to_csv(output / "influence_coefficients.csv")
+    # Test results are descriptive; do not select or replace the locked model here.
+    pd.DataFrame({
+        "original": metrics(test.y, fit.predict(design.matrix(test))),
+        "refit": metrics(test.y, refit.predict(design.matrix(test))),
+    }).to_csv(output / "influence_holdout_metrics.csv")
 
 
 def main():
@@ -207,11 +232,11 @@ def main():
     scores, calibration = test_assessment(test, fit.predict(design.matrix(test)))
     output = HERE / "part4_outputs"
     output.mkdir(exist_ok=True)
-    calibration.to_csv(output / "calibration.csv", index_label="decile")
+    calibration.to_csv(output / "calibration.csv", index_label="risk_bin")
     test_table = report_thresholds(validation_table, scores, grid, selected, output)
     save_plots(validation_table, test_table, scores, calibration, selected, output)
     validation_summary(results)
-    training_diagnostics(train, design, fit)
+    training_diagnostics(train, design, fit, test, output)
 
 
 if __name__ == "__main__":
