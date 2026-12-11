@@ -1,6 +1,6 @@
 """Member 3 model. Python 3.11+; pip install numpy pandas scipy statsmodels pyarrow.
 
-Run: python member3_model.py --output-dir ./member3_results
+Run: python _model.py --output-dir ./member3_results
 Optionally supply the pinned dataset locally with --data PATH.
 """
 
